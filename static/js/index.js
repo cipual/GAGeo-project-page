@@ -742,7 +742,7 @@ function setupTsnePlot() {
     plot.classList.add("tsne-fallback");
     plot.innerHTML = fallbackDots.map(([left, top, color]) => (
       `<span class="tsne-fallback-dot" style="left:${left}%;top:${top}%;--dot-color:${color};"></span>`
-    )).join("") + '<div class="tsne-fallback-label">Interactive 3D scatter uses Plotly. If the CDN is unavailable, this static cluster preview keeps the layout intact.</div>';
+    )).join("") + '<div class="tsne-fallback-label">Interactive 3D scatter uses Plotly. If the CDN is unavailable, this static CMA-Loc view-source sketch keeps the layout intact.</div>';
     return;
   }
 
@@ -777,10 +777,10 @@ function setupTsnePlot() {
   }
 
   const traces = [
-    makeCluster("Human demos", "#ef4b34", -1.2, 0.2, 0.4),
-    makeCluster("Model rollouts", "#35a7ff", 0.8, 0.8, -0.2),
-    makeCluster("Held-out tasks", "#22c55e", 0.2, -1.0, 0.5),
-    makeCluster("Failure cases", "#f59e0b", 1.35, -0.45, -0.5)
+    makeCluster("Ground-satellite pairs", "#ef4b34", -1.2, 0.2, 0.4),
+    makeCluster("Drone-satellite pairs", "#35a7ff", 0.8, 0.8, -0.2),
+    makeCluster("Triplet evaluation", "#22c55e", 0.2, -1.0, 0.5),
+    makeCluster("OOD benchmarks", "#f59e0b", 1.35, -0.45, -0.5)
   ];
 
   function makeLayout() {
@@ -862,7 +862,7 @@ function setupMetricsDashboard(horizontalMetrics) {
     success: [
       ["Baseline 1", 42, "#64748b", "#94a3b8", "rgba(100, 116, 139, 0.13)"],
       ["Baseline 2", 58, "#7c3aed", "#a78bfa", "rgba(124, 58, 237, 0.12)"],
-      ["Project Title", 82, "#ef4b34", "#f59e0b", "rgba(239, 75, 52, 0.13)"]
+      ["GAGeo", 82, "#ef4b34", "#f59e0b", "rgba(239, 75, 52, 0.13)"]
     ],
     generalization: [
       ["Seen tasks", 86, "#0ea5e9", "#35a7ff", "rgba(14, 165, 233, 0.13)"],
@@ -877,7 +877,8 @@ function setupMetricsDashboard(horizontalMetrics) {
   };
 
   function renderMetric(metricName) {
-    const rows = datasets[metricName] || datasets.success;
+    const firstDatasetName = Object.keys(datasets)[0];
+    const rows = datasets[metricName] || datasets[firstDatasetName] || [];
     chart.innerHTML = rows.map(([label, value, from, to, soft]) => `
       <div class="metric-row" style="--metric-from: ${from}; --metric-to: ${to}; --metric-soft: ${soft};">
         <span class="metric-label">${label}</span>
@@ -897,7 +898,8 @@ function setupMetricsDashboard(horizontalMetrics) {
     tab.addEventListener("click", () => renderMetric(tab.dataset.metricTab));
   });
 
-  renderMetric("success");
+  const activeTab = tabs.find((tab) => tab.classList.contains("is-active")) || tabs[0];
+  renderMetric(activeTab ? activeTab.dataset.metricTab : Object.keys(datasets)[0]);
 }
 
 function escapeHtml(value) {

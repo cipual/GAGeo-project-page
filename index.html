@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="title" content="Project Title | Project Homepage">
-  <meta name="description" content="An academic project homepage scaffold for presenting a paper, model, data, and results.">
-  <meta name="keywords" content="robotics, machine learning, project homepage, research website">
-  <meta name="author" content="Project Team">
+  <meta name="title" content="GAGeo | Geometry-Aware Cross-View Object Geo-Localization">
+  <meta name="description" content="Project page for Beyond 2D Matching, introducing CMA-Loc and GAGeo for geometry-aware cross-view object geo-localization.">
+  <meta name="keywords" content="cross-view geo-localization, object localization, segmentation, CMA-Loc, GAGeo, 3D foundation models">
+  <meta name="author" content="Liyao Wang, Ruipu Wu, Haojun Xu, Lei Shi, Linjiang Huang, Si Liu">
   <meta name="robots" content="index, follow">
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Project Homepage">
-  <meta property="og:title" content="Project Title">
-  <meta property="og:description" content="An academic project homepage scaffold for presenting a paper, model, data, and results.">
-  <meta property="og:image" content="static/images/carousel1.jpg">
+  <meta property="og:site_name" content="GAGeo Project Page">
+  <meta property="og:title" content="GAGeo | Geometry-Aware Cross-View Object Geo-Localization">
+  <meta property="og:description" content="CMA-Loc and GAGeo for geometry-aware cross-view object geo-localization.">
+  <meta property="og:image" content="static/images/paper-teaser.png">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Project Title">
-  <meta name="twitter:description" content="An academic project homepage scaffold for presenting a paper, model, data, and results.">
-  <meta name="twitter:image" content="static/images/carousel1.jpg">
+  <meta name="twitter:title" content="GAGeo | Geometry-Aware Cross-View Object Geo-Localization">
+  <meta name="twitter:description" content="CMA-Loc and GAGeo for geometry-aware cross-view object geo-localization.">
+  <meta name="twitter:image" content="static/images/paper-teaser.png">
 
-  <title>Project Title | Project Homepage</title>
+  <title>GAGeo | Geometry-Aware Cross-View Object Geo-Localization</title>
 
   <link rel="icon" type="image/png" href="cologo/cologo.png">
   <link rel="apple-touch-icon" href="cologo/cologo.png">
@@ -48,90 +48,89 @@
       demoAutoplayInterval: 6000,
       verticalChartAutoplayInterval: 7000,
       horizontalMetrics: {
-        success: [
-          ["Baseline 1", 42, "#64748b", "#94a3b8", "rgba(100, 116, 139, 0.13)"],
-          ["Baseline 2", 58, "#7c3aed", "#a78bfa", "rgba(124, 58, 237, 0.12)"],
-          ["Project Title", 82, "#ef4b34", "#f59e0b", "rgba(239, 75, 52, 0.13)"]
+        detection: [
+          ["TROGeo D->S unseen mAcc", 50.30, "#64748b", "#94a3b8", "rgba(100, 116, 139, 0.13)"],
+          ["GAGeo D->S unseen mAcc", 79.16, "#ef4b34", "#f59e0b", "rgba(239, 75, 52, 0.13)"],
+          ["GAGeo G->S unseen mAcc", 67.04, "#16a34a", "#22c55e", "rgba(34, 197, 94, 0.13)"]
         ],
-        generalization: [
-          ["Seen tasks", 86, "#0ea5e9", "#35a7ff", "rgba(14, 165, 233, 0.13)"],
-          ["New objects", 74, "#16a34a", "#22c55e", "rgba(34, 197, 94, 0.13)"],
-          ["New scenes", 68, "#f97316", "#facc15", "rgba(249, 115, 22, 0.13)"]
+        segmentation: [
+          ["TROGeo+SPS D->S unseen mIoU", 75.70, "#64748b", "#94a3b8", "rgba(100, 116, 139, 0.13)"],
+          ["GAGeo D->S unseen mIoU", 85.11, "#ef4b34", "#f59e0b", "rgba(239, 75, 52, 0.13)"],
+          ["GAGeo G->S unseen mIoU", 74.07, "#16a34a", "#22c55e", "rgba(34, 197, 94, 0.13)"]
         ],
-        efficiency: [
-          ["Training cost", 54, "#8b5cf6", "#d946ef", "rgba(139, 92, 246, 0.13)"],
-          ["Fine-tune time", 71, "#06b6d4", "#2dd4bf", "rgba(6, 182, 212, 0.13)"],
-          ["Inference FPS", 88, "#ef4b34", "#fb7185", "rgba(239, 75, 52, 0.13)"]
+        zeroshot: [
+          ["TROGeo G->D mAcc", 20.92, "#64748b", "#94a3b8", "rgba(100, 116, 139, 0.13)"],
+          ["GAGeo w/o CL G->D mAcc", 38.38, "#f97316", "#facc15", "rgba(249, 115, 22, 0.13)"],
+          ["GAGeo G->D mAcc", 43.86, "#ef4b34", "#f59e0b", "rgba(239, 75, 52, 0.13)"]
         ]
       },
       verticalCharts: [
         {
-          id: "success-rate",
-          title: "Success Rate (%) ↑",
-          xAxisTitle: "Evaluation task",
-          yAxisTitle: "Success rate",
+          id: "detection-headline",
+          title: "Detection mAcc (%) ↑",
+          xAxisTitle: "Cross-view setting",
+          yAxisTitle: "mAcc",
           unit: "%",
-          caption: "Grouped task results in a kai0-inspired vertical chart. Hover over each bar to inspect exact values.",
-          categories: ["Task A", "Task B", "Task C"],
+          caption: "Headline detection accuracy from the CMA-Loc test set. Mask prompts give the strongest drone-to-satellite and unseen ground-to-satellite results.",
+          categories: ["D->S Seen", "D->S Unseen", "G->S Seen", "G->S Unseen"],
           series: [
-            { name: "Baseline 1", values: [42, 51, 60], color: "#4f8cff" },
-            { name: "Baseline 2", values: [58, 63, 68], color: "#f2b84b" },
-            { name: "Project Title", values: [82, 86, 90], color: "#2fbf8f", highlight: true }
+            { name: "TROGeo", values: [46.86, 50.30, 51.58, 32.66], color: "#64748b" },
+            { name: "GAGeo Point", values: [68.48, 71.74, 71.50, 65.30], color: "#4f8cff" },
+            { name: "GAGeo Mask", values: [76.00, 79.16, 71.41, 67.04], color: "#ef4b34", highlight: true }
           ]
         },
         {
-          id: "throughput",
-          title: "Throughput ↑",
-          xAxisTitle: "Deployment setting",
-          yAxisTitle: "Runs per hour",
-          unit: " r/h",
-          caption: "A second chart demonstrates how later studies can be added without touching the renderer.",
-          categories: ["Lab", "Novel scene", "Long horizon"],
+          id: "ablation",
+          title: "Point-Prompt Ablation mAcc (%) ↑",
+          xAxisTitle: "Training objective",
+          yAxisTitle: "mAcc",
+          unit: "%",
+          caption: "Deep supervision, contrastive learning, and camera pose supervision cumulatively improve the point-prompt model.",
+          categories: ["Base", "+Deep Sup.", "+Contrastive", "+Camera Pose"],
           series: [
-            { name: "Baseline 1", values: [12, 9, 7], color: "#7c83ff" },
-            { name: "Baseline 2", values: [16, 13, 11], color: "#ff8a65" },
-            { name: "Project Title", values: [24, 21, 18], color: "#26c6da", highlight: true }
+            { name: "D->S Seen", values: [62.86, 66.38, 67.63, 68.48], color: "#35a7ff", highlight: true },
+            { name: "G->S Seen", values: [67.41, 70.06, 71.33, 71.50], color: "#22c55e", highlight: true }
           ]
         }
       ],
       dataPie: {
-        title: "Dataset Composition",
-        caption: "Hover a slice to highlight the source mix and inspect its exact share.",
-        labels: ["Human demos", "Model rollouts", "Held-out tasks", "Failure cases"],
-        values: [42, 28, 18, 12],
-        colors: ["#ef6a5b", "#4f8cff", "#2fbf8f", "#f2b84b"]
+        title: "CMA-Loc Composition",
+        caption: "Hover a slice to inspect the query-reference composition used by CMA-Loc and its triplet evaluation subset.",
+        labels: ["Ground-satellite pairs", "Drone-satellite pairs", "Triplet eval subset"],
+        values: [112063, 111704, 1245],
+        colors: ["#ef6a5b", "#4f8cff", "#2fbf8f"]
       },
       references: [
         {
           id: "ref-main",
           label: "[1]",
-          title: "Paper Title",
-          authors: "Author et al.",
-          venue: "Conference",
+          title: "Beyond 2D Matching: A Unified Single-Stage Framework for Geometry-Aware Cross-View Object Geo-Localization",
+          authors: "Wang et al.",
+          venue: "ECCV",
           year: "2026",
-          url: "https://example.com"
+          url: "#"
         },
         {
           id: "ref-data",
           label: "[2]",
-          title: "Dataset Source Paper",
-          authors: "Dataset Author et al.",
-          venue: "Workshop",
+          title: "CMA-Loc: Cross-view Multi-prompt Annotated Localization Dataset",
+          authors: "Wang et al.",
+          venue: "ECCV",
           year: "2026",
-          url: "https://example.com/data"
+          url: "#"
         },
         {
           id: "ref-model",
           label: "[3]",
-          title: "Model Architecture Reference",
-          authors: "Model Author et al.",
-          venue: "Journal",
+          title: "GAGeo: Geometry-Aware Cross-View Geo-Localization",
+          authors: "Wang et al.",
+          venue: "ECCV",
           year: "2026",
-          url: "https://example.com/model"
+          url: "#"
         }
       ],
       footer: {
-        organization: "Colalab",
+        organization: "GAGeo Project",
         year: 2026
       },
       contentTokens: {
@@ -159,7 +158,7 @@
     <div class="page-nav-inner">
       <a href="#top" class="page-nav-brand">
         <img src="cologo/cologo.png" alt="Colalab logo">
-        <span>Project Page</span>
+        <span>GAGeo</span>
       </a>
       <div class="page-nav-links">
         <a href="#overview" data-nav-link>Overview</a>
@@ -225,7 +224,7 @@
       </div>
       <div class="hero-title-in-cola">
         <h1 class="publication-title publication-title-cola" data-hero-title>
-          <span class="title-mark">Project Title:</span> An Open-Source Generalist Research Project
+          <span class="title-mark">Beyond 2D Matching:</span> A Unified Single-Stage Framework for Geometry-Aware Cross-View Object Geo-Localization
         </h1>
       </div>
     </section>
@@ -234,7 +233,7 @@
       <div class="container content-narrow">
         <div class="collapsed-title-bar" data-collapsed-title>
           <h2 class="collapsed-title">
-            <span class="title-mark">Project Title:</span> An Open-Source Generalist Research Project
+            <span class="title-mark">Beyond 2D Matching:</span> A Unified Single-Stage Framework for Geometry-Aware Cross-View Object Geo-Localization
           </h2>
           <div class="after-hero-cola" aria-hidden="true">
             <div class="after-hero-bubbles">
@@ -252,63 +251,46 @@
           </div>
         </div>
         <div class="authors-block">
-          <p class="team-label">Project Team</p>
+          <p class="team-label">ECCV 2026</p>
 
           <div class="author-line author-line-blue">
-            <span class="author-block">First Author<sup>*</sup>,<sup>1</sup></span>
-            <span class="author-block">Second Author<sup>*</sup>,<sup>1</sup></span>
-            <span class="author-block">Third Author<sup>*</sup>,<sup>1,2</sup></span>
-            <span class="author-block">Fourth Author<sup>*</sup>,<sup>1</sup></span>
-            <span class="author-block">Fifth Author<sup>*</sup>,<sup>1</sup></span>
+            <span class="author-block">Liyao Wang<sup>*</sup>,<sup>1</sup></span>
+            <span class="author-block">Ruipu Wu<sup>*</sup>,<sup>1</sup></span>
+            <span class="author-block">Haojun Xu<sup>*</sup>,<sup>1</sup></span>
           </div>
 
           <div class="author-line author-line-amber">
-            <span class="author-block">Sixth Author<sup>3</sup></span>
-            <span class="author-block">Seventh Author<sup>2</sup></span>
-            <span class="author-block">Eighth Author<sup>1</sup></span>
-            <span class="author-block">Ninth Author<sup>1</sup></span>
-            <span class="author-block">Tenth Author<sup>1</sup></span>
-            <span class="author-block">Eleventh Author<sup>1</sup></span>
+            <span class="author-block">Lei Shi<sup>2</sup></span>
+            <span class="author-block">Linjiang Huang<sup>&dagger;</sup>,<sup>1</sup></span>
+            <span class="author-block">Si Liu<sup>1</sup></span>
           </div>
 
-          <div class="author-line author-line-green">
-            <span class="author-block">Twelfth Author<sup>1</sup></span>
-            <span class="author-block">Thirteenth Author<sup>4</sup></span>
-            <span class="author-block">Fourteenth Author<sup>4</sup></span>
-            <span class="author-block">Fifteenth Author<sup>4</sup></span>
-            <span class="author-block">Sixteenth Author<sup>2</sup></span>
-            <span class="author-block">Seventeenth Author<sup>2</sup></span>
-            <span class="author-block">Eighteenth Author<sup>1</sup></span>
-          </div>
-
-          <p class="authors-note">*denotes equal contribution, listed in alphabetical order</p>
+          <p class="authors-note">* Equal contribution. &dagger; Corresponding author.</p>
 
           <div class="affiliation-line">
-            <span>1. Institution One</span>
-            <span>2. Institution Two</span>
-            <span>3. Institution Three</span>
-            <span>4. Institution Four</span>
+            <span>1. Beihang University, Beijing, China</span>
+            <span>2. Meituan, Beijing, China</span>
           </div>
         </div>
 
         <div class="resource-grid">
-          <a href="static/pdfs/sample.pdf" target="_blank" class="resource-card">
+          <a href="#" target="_blank" class="resource-card">
             <iconify-icon class="resource-icon resource-icon-paper" icon="academicons:arxiv" aria-hidden="true"></iconify-icon>
             <span>Paper</span>
           </a>
-          <a href="static/pdfs/sample.pdf" target="_blank" class="resource-card">
+          <a href="#" target="_blank" class="resource-card">
             <iconify-icon class="resource-icon resource-icon-pdf" icon="fluent:document-copy-24-filled" aria-hidden="true"></iconify-icon>
             <span>Supplementary</span>
           </a>
-          <a href="https://github.com" target="_blank" class="resource-card">
+          <a href="#" target="_blank" class="resource-card">
             <iconify-icon class="resource-icon resource-icon-code" icon="simple-icons:github" aria-hidden="true"></iconify-icon>
             <span>Code</span>
           </a>
-          <a href="https://huggingface.co" target="_blank" class="resource-card">
+          <a href="#" target="_blank" class="resource-card">
             <iconify-icon class="resource-icon resource-icon-model" icon="mdi:weight-kilogram" aria-hidden="true"></iconify-icon>
             <span>Weights</span>
           </a>
-          <a href="https://huggingface.co/datasets" target="_blank" class="resource-card">
+          <a href="#" target="_blank" class="resource-card">
             <iconify-icon class="resource-icon resource-icon-datasets" icon="solar:database-bold-duotone" aria-hidden="true"></iconify-icon>
             <span>Datasets</span>
           </a>
@@ -327,28 +309,20 @@
         <div class="media-carousel-viewport">
           <div class="media-carousel-track" data-carousel-track>
             <article class="media-tile" data-carousel-slide>
-              <video autoplay muted loop playsinline preload="metadata">
-                <source src="static/videos/carousel1.mp4" type="video/mp4">
-              </video>
-              <span class="media-speed-badge">1x</span>
+              <img src="static/images/paper-teaser.png" alt="CMA-Loc and GAGeo overview teaser">
+              <span class="media-speed-badge">Teaser</span>
             </article>
             <article class="media-tile" data-carousel-slide>
-              <video autoplay muted loop playsinline preload="metadata">
-                <source src="static/videos/carousel2.mp4" type="video/mp4">
-              </video>
-              <span class="media-speed-badge">1x</span>
+              <img src="static/images/method-pipeline.png" alt="GAGeo method pipeline">
+              <span class="media-speed-badge">Method</span>
             </article>
             <article class="media-tile" data-carousel-slide>
-              <video autoplay muted loop playsinline preload="metadata">
-                <source src="static/videos/carousel3.mp4" type="video/mp4">
-              </video>
-              <span class="media-speed-badge">1x</span>
+              <img src="static/images/data-pipeline.png" alt="CMA-Loc dataset construction pipeline">
+              <span class="media-speed-badge">Data</span>
             </article>
             <article class="media-tile" data-carousel-slide>
-              <video autoplay muted loop playsinline preload="metadata">
-                <source src="static/videos/banner_video.mp4" type="video/mp4">
-              </video>
-              <span class="media-speed-badge">1x</span>
+              <img src="static/images/results.png" alt="Qualitative GAGeo results">
+              <span class="media-speed-badge">Results</span>
             </article>
           </div>
         </div>
@@ -367,10 +341,11 @@
       <div class="container content-wide">
         <div class="paragraph-with-reference paragraph-with-reference-lead">
           <p class="lead-paragraph">
-            We introduce <strong>Project Title</strong>, our placeholder effort for building an open-source, widely applicable
-            research system <a class="inline-ref" href="#ref-main" data-ref="ref-main">[1]</a>. This page is organized to
-            highlight the central idea, team, resources, media, method, data, and results while keeping the title, authors,
-            figures, and links easy to replace with your own project details.
+            We introduce <strong>CMA-Loc</strong> and <strong>GAGeo</strong> for cross-view object geo-localization:
+            locating a prompted target object from a ground or drone query view inside geo-tagged reference imagery
+            <a class="inline-ref" href="#ref-main" data-ref="ref-main">[1]</a>. CMA-Loc supplies large-scale
+            multi-prompt supervision with camera poses, while GAGeo adapts a 3D foundation model into a unified
+            single-stage framework for bounding box, segmentation mask, and camera pose prediction.
           </p>
           <aside class="paragraph-reference-note" data-reference-note="ref-main" aria-label="Reference for this paragraph"></aside>
         </div>
@@ -379,23 +354,23 @@
           <div class="method-diagram-stage" aria-label="Interactive method diagram">
             <div class="method-node method-node-data is-active" data-method-node="data">
               <span class="method-node-kicker">01</span>
-              <strong>Data</strong>
-              <span>Curated demonstrations, task metadata, and multimodal observations.</span>
+              <strong>Multi-view inputs</strong>
+              <span>Ground, drone, and satellite views define query-reference localization pairs.</span>
             </div>
             <div class="method-node method-node-model" data-method-node="model">
               <span class="method-node-kicker">02</span>
-              <strong>Model</strong>
-              <span>Shared policy backbone that aligns perception, language, and actions.</span>
+              <strong>Prompt encoding</strong>
+              <span>Point, box, and mask prompts identify the target in the query view.</span>
             </div>
             <div class="method-node method-node-deployment" data-method-node="deployment">
               <span class="method-node-kicker">03</span>
-              <strong>Deployment</strong>
-              <span>Task-conditioned execution across new scenes and robot setups.</span>
+              <strong>Geometry interaction</strong>
+              <span>Prompt tokens and task tokens interact through a geometry-aware 3D backbone.</span>
             </div>
             <div class="method-node method-node-feedback" data-method-node="feedback">
               <span class="method-node-kicker">04</span>
-              <strong>Feedback</strong>
-              <span>Evaluation signals and user corrections feed the next training round.</span>
+              <strong>Multi-task decoding</strong>
+              <span>GAGeo predicts target boxes, masks, camera position, and camera rotation.</span>
             </div>
 
             <svg class="method-links" viewBox="0 0 1000 520" aria-hidden="true">
@@ -410,23 +385,23 @@
             <div class="method-scroll-steps" data-method-track>
               <article class="method-step is-active" data-method-step="data">
                 <span>Step 1</span>
-                <h3>Data</h3>
-                <p>Start with diverse demonstrations and structured metadata that describe the scene, task intent, and expected behavior.</p>
+                <h3>Multi-view inputs</h3>
+                <p>CMA-Loc pairs query images from ground or drone viewpoints with satellite references, turning geo-localization into object-level cross-view grounding.</p>
               </article>
               <article class="method-step" data-method-step="model">
                 <span>Step 2</span>
-                <h3>Model</h3>
-                <p>Train a unified model that transforms observations and task prompts into robust, reusable action representations.</p>
+                <h3>Prompt encoding</h3>
+                <p>GAGeo encodes visual tokens with DINOv2 and referring prompts with SAM2-style point, bounding box, or mask representations.</p>
               </article>
               <article class="method-step" data-method-step="deployment">
                 <span>Step 3</span>
-                <h3>Deployment</h3>
-                <p>Deploy the policy to new environments, where it conditions on the current task and adapts to visual and physical variation.</p>
+                <h3>Geometry-aware interaction</h3>
+                <p>Prompt tokens and learnable task tokens are injected into a permutation-equivariant 3D foundation model to exchange cross-view geometric context.</p>
               </article>
               <article class="method-step" data-method-step="feedback">
                 <span>Step 4</span>
-                <h3>Feedback</h3>
-                <p>Collect failures, human corrections, and evaluation metrics, then feed them back into the next iteration of the system.</p>
+                <h3>Box / mask / pose decoding</h3>
+                <p>A single forward pass produces reference-view boxes, segmentation masks, camera position, and camera orientation for geometry-aware localization.</p>
               </article>
             </div>
           </div>
@@ -434,20 +409,12 @@
 
         <div class="video-card">
           <div class="video-card-copy">
-            <span class="eyebrow-label">Project video</span>
-            <h3>Overview presentation</h3>
-            <p>Use this embedded video slot for a paper overview, experiment montage, or narrated demo.</p>
+            <span class="eyebrow-label">Paper overview</span>
+            <h3>CMA-Loc dataset and GAGeo framework</h3>
+            <p>The paper introduces a large-scale building dataset with multi-modal prompts and a geometry-aware model that localizes targets across ground, drone, and satellite views.</p>
           </div>
           <figure class="video-embed-wrap">
-            <iframe
-              width="800"
-              height="450"
-              src="https://www.youtube.com/embed/JkaxUblCGz0"
-              title="Project video"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen>
-            </iframe>
+            <img src="static/images/paper-teaser.png" alt="Overview of CMA-Loc and GAGeo">
           </figure>
         </div>
       </div>
@@ -458,10 +425,11 @@
         <h2 class="section-title">The Model</h2>
         <div class="paragraph-with-reference">
           <p class="body-paragraph">
-            The design of Project Title emphasizes flexibility and scale: the system is meant to support multiple task
-            definitions, observation layouts, and deployment settings while remaining simple enough to finetune or adapt
-            <a class="inline-ref" href="#ref-model" data-ref="ref-model">[3]</a>. This placeholder block should eventually
-            describe your architecture, input modalities, output space, and why the method is broadly useful.
+            <strong>GAGeo</strong> shifts CVOGL beyond 2D appearance matching by adapting the geometric prior of
+            \(\pi^3\), a permutation-equivariant 3D foundation model, to cross-view object localization
+            <a class="inline-ref" href="#ref-model" data-ref="ref-model">[3]</a>. The framework fuses DINOv2 visual
+            tokens, SAM2-style prompt tokens, and task-specific object and position tokens, then decodes boxes,
+            masks, camera position, and camera rotation in one forward pass.
           </p>
           <aside class="paragraph-reference-note" data-reference-note="ref-model" aria-label="Reference for this paragraph"></aside>
         </div>
@@ -469,16 +437,21 @@
         <div class="model-architecture" data-model-architecture>
           <div class="model-architecture-header">
             <div>
-              <span class="eyebrow-label">Mode consistency architecture</span>
-              <h3>Replaceable model system diagram</h3>
+              <span class="eyebrow-label">Geometry-aware architecture</span>
+              <h3>GAGeo single-stage pipeline</h3>
             </div>
             <p>
-              Left: expert demonstration collection. Middle: model arithmetic. Right: real-robot inference. Bottom:
-              DAgger feedback and stage advantage from on-policy experience.
+              Query prompts are encoded on the ground or drone view, task tokens are attached to the reference view,
+              and the geometry-aware backbone predicts localization, segmentation, and pose jointly.
             </p>
           </div>
 
-          <div class="model-architecture-canvas system-architecture" role="img" aria-label="Mode consistency system architecture diagram">
+          <figure class="paper-figure-card">
+            <img src="static/images/method-pipeline.png" alt="GAGeo method pipeline" class="paper-figure-image">
+            <figcaption>GAGeo integrates visual tokens, multi-modal referring prompts, and task-specific tokens into a single-stage geometry-aware transformer.</figcaption>
+          </figure>
+
+          <div class="model-architecture-canvas system-architecture" role="img" aria-label="GAGeo token interaction diagram">
             <svg class="system-architecture-lines" viewBox="0 0 1200 560" aria-hidden="true">
               <path class="system-line system-line-main system-line-data" d="M276 170 H336"></path>
               <path class="system-line system-line-main system-line-inference" d="M864 170 H924"></path>
@@ -489,8 +462,8 @@
 
             <section class="system-panel system-panel-train">
               <div class="system-panel-heading">
-                <span class="system-formula">\(P_{\mathrm{train}}\)</span>
-                <span>Expert Data</span>
+                <span class="system-formula">\(I_q, I_r\)</span>
+                <span>Cross-view inputs</span>
               </div>
               <div class="system-mini-plot" aria-hidden="true">
                 <svg viewBox="0 0 160 96">
@@ -501,8 +474,8 @@
 
             <section class="system-panel system-panel-model">
               <div class="system-panel-heading">
-                <span class="system-formula">\(Q_{\mathrm{model}}\)</span>
-                <span>Model Arithmetic</span>
+                <span class="system-formula">\(\pi^3\)</span>
+                <span>GAGeo transformer</span>
               </div>
               <svg class="system-model-lines" viewBox="0 0 390 184" aria-hidden="true">
                 <defs>
@@ -520,25 +493,25 @@
               </svg>
               <div class="system-model-grid">
                 <div class="system-stack">
-                  <span>SRC 1</span>
-                  <span>SRC 2</span>
+                  <span>Query</span>
+                  <span>Reference</span>
                 </div>
                 <div class="system-stack system-stack-q">
-                  <span>\(Q_1\)</span>
-                  <span>\(Q_2\)</span>
+                  <span>Prompt</span>
+                  <span>Task</span>
                 </div>
                 <div class="system-plus">+</div>
                 <div class="system-mix">
-                  <span class="system-formula">\(Q_{\mathrm{mix}}\)</span>
-                  <small>Arithmetic</small>
+                  <span class="system-formula">\(T_{\mathrm{geo}}\)</span>
+                  <small>Interaction</small>
                 </div>
               </div>
             </section>
 
             <section class="system-panel system-panel-test">
               <div class="system-panel-heading">
-                <span class="system-formula">\(P_{\mathrm{test}}\)</span>
-                <span>Deployment</span>
+                <span class="system-formula">\(\hat{y}_r\)</span>
+                <span>Reference outputs</span>
               </div>
               <div class="system-mini-plot" aria-hidden="true">
                 <svg viewBox="0 0 160 96">
@@ -548,20 +521,20 @@
             </section>
 
             <div class="system-chip system-chip-advantage">
-              <span>Stage Advantage</span>
-              <small>\(\hat{A}_t = r_t + \gamma V(s_{t+1}) - V(s_t)\)</small>
+              <span>Satellite Anchor</span>
+              <small>\(\mathcal{L}_{cl} = -\log p(z_q^+ | z_r)\)</small>
             </div>
             <div class="system-chip system-chip-feedback">
-              <span>DAgger Feedback</span>
-              <small>\(\mathcal{D}_{t+1} \leftarrow \mathcal{D}_t \cup \tau_{\pi}\)</small>
+              <span>Box / Mask / Pose</span>
+              <small>\(\hat{b}_r, \hat{m}_r, \hat{p}, \hat{R}\)</small>
             </div>
           </div>
 
           <div class="model-architecture-legend">
-            <span><i class="legend-dot legend-dot-data"></i>Data collection</span>
-            <span><i class="legend-dot legend-dot-model"></i>Model training</span>
-            <span><i class="legend-dot legend-dot-deploy"></i>Inference</span>
-            <span><i class="legend-dot legend-dot-feedback"></i>Feedback</span>
+            <span><i class="legend-dot legend-dot-data"></i>Cross-view inputs</span>
+            <span><i class="legend-dot legend-dot-model"></i>Prompt and task tokens</span>
+            <span><i class="legend-dot legend-dot-deploy"></i>Reference predictions</span>
+            <span><i class="legend-dot legend-dot-feedback"></i>Contrastive anchor</span>
           </div>
         </div>
       </div>
@@ -572,20 +545,24 @@
         <h2 class="section-title">The Data</h2>
         <div class="paragraph-with-reference">
           <p class="body-paragraph">
-            This section is reserved for dataset composition, collection diversity, task coverage, and benchmark setup
-            <a class="inline-ref" href="#ref-data" data-ref="ref-data">[2]</a>. If your project is not primarily
-            data-centric, it can easily become a training pipeline or system setup section. The structure here uses
-            compact prose followed by a single supporting figure for fast scanning.
+            <strong>CMA-Loc</strong> is a large-scale Cross-view Multi-prompt Annotated Localization dataset for
+            building-focused geo-localization <a class="inline-ref" href="#ref-data" data-ref="ref-data">[2]</a>.
+            It contains 112,063 ground-satellite and 111,704 drone-satellite instance pairs across 77,200 locations
+            in 8 global cities, with point, bounding box, and mask prompts plus camera pose metadata.
           </p>
           <aside class="paragraph-reference-note" data-reference-note="ref-data" aria-label="Reference for this paragraph"></aside>
         </div>
+        <figure class="paper-figure-card">
+          <img src="static/images/data-pipeline.png" alt="CMA-Loc dataset construction pipeline" class="paper-figure-image">
+          <figcaption>CMA-Loc constructs ground-satellite and drone-satellite instance pairs with multi-modal prompts and pose supervision.</figcaption>
+        </figure>
         <div class="interactive-data-panel">
           <div class="interactive-panel-copy">
-            <span class="eyebrow-label">Interactive embedding</span>
-            <h3>3D t-SNE / scatter visualization</h3>
+            <span class="eyebrow-label">Dataset coverage</span>
+            <h3>3D view-distribution sketch</h3>
             <p>
-              Rotate, zoom, and inspect placeholder clusters that represent dataset sources, model rollouts, and
-              held-out evaluation trajectories. Replace this synthetic data with your own embedding coordinates.
+              Rotate and inspect a compact visual sketch of CMA-Loc's cross-view sources, including ground-satellite
+              pairs, drone-satellite pairs, triplet evaluation samples, and out-of-distribution benchmarks.
             </p>
           </div>
           <div id="tsne-plot" class="tsne-plot" aria-label="Interactive 3D scatter plot"></div>
@@ -594,8 +571,8 @@
         <div class="data-pie-panel" data-data-pie-panel>
           <div class="interactive-panel-copy">
             <span class="eyebrow-label">Dataset mix</span>
-            <h3>Interactive composition chart</h3>
-            <p>Hover over each slice to pull it forward and reveal the exact contribution to the dataset.</p>
+            <h3>CMA-Loc composition chart</h3>
+            <p>Hover over each slice to inspect the relative scale of ground-satellite pairs, drone-satellite pairs, and the triplet evaluation subset.</p>
           </div>
           <div class="data-pie-plot" data-data-pie aria-label="Interactive dataset composition pie chart"></div>
         </div>
@@ -607,10 +584,10 @@
         <h2 class="section-title">The Results</h2>
         <div class="paragraph-with-reference">
           <p class="body-paragraph">
-            We evaluate Project Title across several placeholder tasks and scenarios. This section is intended to hold your
-            main quantitative comparison, finetuning or ablation results, and a concise narrative for where the gains come
-            from <a class="inline-ref" href="#ref-main" data-ref="ref-main">[1]</a>. The tables below use a compact
-            black-rule academic style for dense quantitative comparison.
+            GAGeo sets a new state of the art across detection, segmentation, and zero-shot transfer settings
+            <a class="inline-ref" href="#ref-main" data-ref="ref-main">[1]</a>. It improves both drone-to-satellite
+            and ground-to-satellite localization on CMA-Loc, transfers to CVOGL-Seg without task-specific fine-tuning,
+            and reaches strong zero-shot ground-to-drone performance through satellite-anchored contrastive learning.
           </p>
           <aside class="paragraph-reference-note" data-reference-note="ref-main" aria-label="Reference for this paragraph"></aside>
         </div>
@@ -622,9 +599,9 @@
               <h3>Interactive metric comparison</h3>
             </div>
             <div class="metric-tabs" role="tablist" aria-label="Metric datasets">
-              <button class="metric-tab is-active" type="button" data-metric-tab="success">Success</button>
-              <button class="metric-tab" type="button" data-metric-tab="generalization">Generalization</button>
-              <button class="metric-tab" type="button" data-metric-tab="efficiency">Efficiency</button>
+              <button class="metric-tab is-active" type="button" data-metric-tab="detection">Detection</button>
+              <button class="metric-tab" type="button" data-metric-tab="segmentation">Segmentation</button>
+              <button class="metric-tab" type="button" data-metric-tab="zeroshot">Zero-shot</button>
             </div>
           </div>
           <div class="metric-chart" data-metric-chart aria-label="Metric bar chart"></div>
@@ -657,9 +634,9 @@
 
         <div class="demo-gallery" data-demo-gallery>
           <div class="demo-gallery-copy">
-            <span class="eyebrow-label">Demo gallery</span>
-            <h3>Qualitative rollouts</h3>
-            <p>Use the controls to switch between representative demos, rollout views, and failure cases.</p>
+            <span class="eyebrow-label">Qualitative gallery</span>
+            <h3>Cross-view localization examples</h3>
+            <p>Use the controls to switch between qualitative results, segmentation comparisons, camera pose visualization, and ablations.</p>
           </div>
           <div class="demo-gallery-stage">
             <button class="demo-gallery-arrow demo-gallery-prev" type="button" aria-label="Previous demo" data-demo-prev>
@@ -670,39 +647,31 @@
             <div class="demo-gallery-viewport">
               <div class="demo-gallery-track" data-demo-track>
                 <article class="demo-card is-active" data-demo-card>
-                  <video autoplay muted loop playsinline preload="metadata">
-                    <source src="static/videos/carousel1.mp4" type="video/mp4">
-                  </video>
+                  <img src="static/images/results.png" alt="Qualitative results across cross-view settings">
                   <div class="demo-card-caption">
-                    <span>Demo 1</span>
-                    <strong>Generalist rollout</strong>
+                    <span>Qualitative</span>
+                    <strong>Cross-view localization results</strong>
                   </div>
                 </article>
                 <article class="demo-card" data-demo-card>
-                  <video autoplay muted loop playsinline preload="metadata">
-                    <source src="static/videos/carousel2.mp4" type="video/mp4">
-                  </video>
+                  <img src="static/images/seg-vis.png" alt="Segmentation comparison results">
                   <div class="demo-card-caption">
-                    <span>Demo 2</span>
-                    <strong>Long-horizon execution</strong>
+                    <span>Segmentation</span>
+                    <strong>Mask quality comparison</strong>
                   </div>
                 </article>
                 <article class="demo-card" data-demo-card>
-                  <video autoplay muted loop playsinline preload="metadata">
-                    <source src="static/videos/carousel3.mp4" type="video/mp4">
-                  </video>
+                  <img src="static/images/camera-vis.png" alt="Camera pose visualization">
                   <div class="demo-card-caption">
-                    <span>Demo 3</span>
-                    <strong>Out-of-distribution scene</strong>
+                    <span>Geometry</span>
+                    <strong>Camera pose visualization</strong>
                   </div>
                 </article>
-                <article class="demo-card demo-card-player" data-demo-card data-demo-manual-video>
-                  <video controls playsinline preload="metadata">
-                    <source src="static/videos/banner_video.mp4" type="video/mp4">
-                  </video>
+                <article class="demo-card" data-demo-card>
+                  <img src="static/images/ablation.png" alt="GAGeo ablation results">
                   <div class="demo-card-caption">
-                    <span>Playable demo</span>
-                    <strong>Scrubbable example video</strong>
+                    <span>Ablation</span>
+                    <strong>Token and backbone studies</strong>
                   </div>
                 </article>
               </div>
@@ -728,33 +697,44 @@
                 <table class="results-table results-table-compact">
                   <thead>
                     <tr>
-                      <th colspan="4" class="table-title">Zero-shot</th>
+                      <th colspan="5" class="table-title">Detection mAcc (%)</th>
                     </tr>
                     <tr class="header-rule">
-                      <th></th>
-                      <th>Task A</th>
-                      <th>Task B</th>
-                      <th>Task C</th>
+                      <th>Method</th>
+                      <th>D->S Seen</th>
+                      <th>D->S Unseen</th>
+                      <th>G->S Seen</th>
+                      <th>G->S Unseen</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td>Baseline 1</td>
-                      <td>0.20</td>
-                      <td>0.35</td>
-                      <td>0.60</td>
+                      <td>TROGeo</td>
+                      <td>46.86</td>
+                      <td>50.30</td>
+                      <td>51.58</td>
+                      <td>32.66</td>
                     </tr>
                     <tr>
-                      <td>Baseline 2</td>
-                      <td class="is-best">0.50</td>
-                      <td>&mdash;</td>
-                      <td class="is-best">0.85</td>
+                      <td>GAGeo Point</td>
+                      <td>68.48</td>
+                      <td>71.74</td>
+                      <td>71.50</td>
+                      <td>65.30</td>
+                    </tr>
+                    <tr>
+                      <td>GAGeo Bbox</td>
+                      <td>74.47</td>
+                      <td>77.03</td>
+                      <td>71.50</td>
+                      <td>66.70</td>
                     </tr>
                     <tr class="strong-row bottom-rule">
-                      <td>Project Title</td>
-                      <td>0.50</td>
-                      <td>0.70</td>
-                      <td>0.80</td>
+                      <td>GAGeo Mask</td>
+                      <td>76.00</td>
+                      <td>79.16</td>
+                      <td>71.41</td>
+                      <td>67.04</td>
                     </tr>
                   </tbody>
                 </table>
@@ -766,66 +746,62 @@
                 <table class="results-table results-table-wide">
                   <thead>
                     <tr>
-                      <th colspan="8" class="table-title">Finetuning</th>
+                      <th colspan="7" class="table-title">Segmentation and Zero-shot Summary</th>
                     </tr>
                     <tr class="header-rule">
-                      <th></th>
-                      <th>Setup 1</th>
-                      <th>Setup 2</th>
-                      <th>Setup 3<sup>*</sup></th>
-                      <th>Setup 4<sup>&dagger;</sup></th>
-                      <th>Setup 5<sup>&dagger;</sup></th>
-                      <th>Setup 6</th>
-                      <th>Average</th>
+                      <th>Method</th>
+                      <th>D->S Unseen mIoU</th>
+                      <th>G->S Unseen mIoU</th>
+                      <th>Zero-shot D->S mAcc</th>
+                      <th>Zero-shot G->S mAcc</th>
+                      <th>G->D mAcc</th>
+                      <th>G->D mIoU</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td>From Scratch</td>
-                      <td>0.25</td>
-                      <td>0.45</td>
-                      <td>0.10</td>
-                      <td>0.00</td>
-                      <td>0.20</td>
-                      <td>0.20</td>
-                      <td>0.20</td>
+                      <td>TROGeo + SPS</td>
+                      <td>75.70</td>
+                      <td>40.71</td>
+                      <td>7.10</td>
+                      <td>3.51</td>
+                      <td>20.92</td>
+                      <td>35.81</td>
                     </tr>
                     <tr>
-                      <td>Backbone Init</td>
-                      <td>0.30</td>
-                      <td>0.00</td>
-                      <td>0.05</td>
-                      <td>0.00</td>
-                      <td>0.50</td>
-                      <td>0.10</td>
-                      <td>0.15</td>
+                      <td>GAGeo w/o CL</td>
+                      <td>&mdash;</td>
+                      <td>&mdash;</td>
+                      <td>&mdash;</td>
+                      <td>&mdash;</td>
+                      <td>38.38</td>
+                      <td>57.00</td>
                     </tr>
                     <tr class="strong-row bottom-rule">
-                      <td>Project Title</td>
-                      <td>0.50</td>
-                      <td>0.75</td>
-                      <td>0.70</td>
-                      <td>0.60</td>
-                      <td>0.80</td>
-                      <td>1.00</td>
-                      <td>0.72</td>
+                      <td>GAGeo Mask / Point</td>
+                      <td>85.11</td>
+                      <td>74.07</td>
+                      <td>29.43</td>
+                      <td>19.37</td>
+                      <td>43.86</td>
+                      <td>57.88</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </div>
           </div>
-          <p class="table-caption">Table 1. Placeholder benchmark summary for zero-shot and finetuning settings.</p>
+          <p class="table-caption">Compact web summary of the paper's detection, segmentation, and zero-shot comparisons.</p>
           <div class="table-footnotes">
-            <span><sup>*</sup> New observation input placeholder</span>
-            <span><sup>&dagger;</sup> New action space placeholder</span>
+            <span>Higher mAcc and mIoU are better.</span>
+            <span>Zero-shot D->S and G->S values are from CVOGL-Seg transfer evaluation.</span>
           </div>
         </div>
 
         <p class="body-paragraph body-paragraph-spaced">
-          Out-of-the-box, this placeholder page provides a large title treatment, compact author metadata, a horizontal
-          resource row, a full-width visual band, a single-column narrative, and two dense quantitative tables. The
-          remaining work is swapping in your real content.
+          Together, CMA-Loc and GAGeo address both sides of the CVOGL bottleneck: richer geometric supervision at
+          dataset scale, and a single-stage model that uses 3D priors to bridge viewpoint gaps instead of relying only
+          on 2D appearance matching.
         </p>
       </div>
     </section>
@@ -841,14 +817,13 @@
             <span class="copy-text">Copy</span>
           </button>
         </div>
-        <p class="citation-note">Please replace the placeholder BibTeX below with your actual paper metadata.</p>
+        <p class="citation-note">Please cite the paper if you use CMA-Loc or GAGeo.</p>
         <div class="references-mobile" data-reference-mobile aria-label="References"></div>
-        <pre id="bibtex-code"><code>@inproceedings{project2026,
-  title={Project Title: An Open-Source Generalist Research Project},
-  author={First Author and Second Author and Third Author and Fourth Author},
-  booktitle={Conference Name},
-  year={2026},
-  url={https://your-project-page.example}
+        <pre id="bibtex-code"><code>@inproceedings{wang2026beyond2dmatching,
+  title={Beyond 2D Matching: A Unified Single-Stage Framework for Geometry-Aware Cross-View Object Geo-Localization},
+  author={Wang, Liyao and Wu, Ruipu and Xu, Haojun and Shi, Lei and Huang, Linjiang and Liu, Si},
+  booktitle={European Conference on Computer Vision},
+  year={2026}
 }</code></pre>
       </div>
     </section>
