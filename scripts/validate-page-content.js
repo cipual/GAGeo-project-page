@@ -64,7 +64,7 @@ const requiredJs = [
 
 const paperFigureCardCss = css.match(/\.paper-figure-card\s*\{[^}]+\}/)?.[0] || "";
 const requiredPaperFigureCardCss = [
-  "width: min(100%, 880px);",
+  "width: min(100%, var(--content-measure));",
   "margin: 2rem auto 0;"
 ];
 const hiddenCss = css.match(/\[hidden\]\s*\{[^}]+\}/)?.[0] || "";
