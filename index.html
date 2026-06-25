@@ -66,39 +66,54 @@
       },
       verticalCharts: [
         {
-          id: "detection-headline",
-          title: "Detection mAcc (%) ↑",
+          id: "cmaloc-detection-mask",
+          title: "CMA-Loc Detection mAcc (%) ↑",
           xAxisTitle: "Cross-view setting",
           yAxisTitle: "mAcc",
           unit: "%",
-          caption: "Headline detection accuracy from the CMA-Loc test set. Mask prompts give the strongest drone-to-satellite and unseen ground-to-satellite results.",
+          caption: "Mask-prompt detection results on CMA-Loc, with CVOGL and OCGNet baselines added for context.",
           categories: ["D->S Seen", "D->S Unseen", "G->S Seen", "G->S Unseen"],
           series: [
-            { name: "TROGeo", values: [46.86, 50.30, 51.58, 32.66], color: "#64748b" },
-            { name: "GAGeo Point", values: [68.48, 71.74, 71.50, 65.30], color: "#4f8cff" },
+            { name: "DetGeo (CVOGL)", values: [31.18, 28.64, 46.04, 24.13], color: "#64748b" },
+            { name: "OCGNet", values: [29.51, 27.19, 47.08, 26.77], color: "#4f8cff" },
             { name: "GAGeo Mask", values: [76.00, 79.16, 71.41, 67.04], color: "#ef4b34", highlight: true }
           ]
         },
         {
-          id: "ablation",
-          title: "Point-Prompt Ablation mAcc (%) ↑",
-          xAxisTitle: "Training objective",
-          yAxisTitle: "mAcc",
+          id: "cmaloc-segmentation-mask",
+          title: "CMA-Loc Segmentation mIoU (%) ↑",
+          xAxisTitle: "Cross-view setting",
+          yAxisTitle: "mIoU",
           unit: "%",
-          caption: "Deep supervision, contrastive learning, and camera pose supervision cumulatively improve the point-prompt model.",
-          categories: ["Base", "+Deep Sup.", "+Contrastive", "+Camera Pose"],
+          caption: "Mask-prompt segmentation results on CMA-Loc. Baselines use their SAM Prompt Stage variants where reported.",
+          categories: ["D->S Seen", "D->S Unseen", "G->S Seen", "G->S Unseen"],
           series: [
-            { name: "D->S Seen", values: [62.86, 66.38, 67.63, 68.48], color: "#35a7ff", highlight: true },
-            { name: "G->S Seen", values: [67.41, 70.06, 71.33, 71.50], color: "#22c55e", highlight: true }
+            { name: "DetGeo (CVOGL)", values: [46.14, 41.83, 48.86, 29.69], color: "#64748b" },
+            { name: "OCGNet", values: [43.06, 39.68, 50.07, 32.91], color: "#4f8cff" },
+            { name: "GAGeo Mask", values: [83.19, 85.11, 77.21, 74.07], color: "#ef4b34", highlight: true }
+          ]
+        },
+        {
+          id: "cmaloc-zero-shot",
+          title: "Zero-shot Ground-to-Drone (%) ↑",
+          xAxisTitle: "Metric",
+          yAxisTitle: "Score",
+          unit: "%",
+          caption: "Zero-shot ground-to-drone results on the University-1652 triplet subset, enabled by satellite-anchored contrastive learning.",
+          categories: ["mAcc", "mIoU"],
+          series: [
+            { name: "DetGeo (CVOGL)", values: [12.60, 22.83], color: "#64748b" },
+            { name: "OCGNet", values: [15.16, 27.16], color: "#4f8cff" },
+            { name: "GAGeo", values: [43.86, 57.88], color: "#ef4b34", highlight: true }
           ]
         }
       ],
       dataPie: {
-        title: "CMA-Loc Composition",
-        caption: "Hover a slice to inspect the query-reference composition used by CMA-Loc and its triplet evaluation subset.",
-        labels: ["Ground-satellite pairs", "Drone-satellite pairs", "Triplet eval subset"],
-        values: [112063, 111704, 1245],
-        colors: ["#ef6a5b", "#4f8cff", "#2fbf8f"]
+        title: "CMA-Loc City Distribution",
+        caption: "Hover a slice to inspect pair counts across the eight CMA-Loc cities.",
+        labels: ["Berlin", "Chicago", "London", "Los Angeles", "Moscow", "New York", "Paris", "Tokyo"],
+        values: [26261, 15450, 45100, 4197, 23179, 58152, 33820, 17608],
+        colors: ["#ef6a5b", "#4f8cff", "#2fbf8f", "#f2b84b", "#8b5cf6", "#06b6d4", "#f97316", "#22c55e"]
       },
       references: [
         {
@@ -298,7 +313,7 @@
       </div>
     </section>
 
-    <section class="media-band">
+    <section class="media-band" hidden>
       <div class="container media-carousel" data-carousel>
         <button class="carousel-arrow carousel-arrow-left" type="button" aria-label="Previous slide" data-carousel-prev>
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -350,7 +365,7 @@
           <aside class="paragraph-reference-note" data-reference-note="ref-main" aria-label="Reference for this paragraph"></aside>
         </div>
 
-        <div class="method-diagram-scroll" data-method-diagram>
+        <div class="method-diagram-scroll" data-method-diagram hidden>
           <div class="method-diagram-stage" aria-label="Interactive method diagram">
             <div class="method-node method-node-data is-active" data-method-node="data">
               <span class="method-node-kicker">01</span>
@@ -451,7 +466,7 @@
             <figcaption>GAGeo integrates visual tokens, multi-modal referring prompts, and task-specific tokens into a single-stage geometry-aware transformer.</figcaption>
           </figure>
 
-          <div class="model-architecture-canvas system-architecture" role="img" aria-label="GAGeo token interaction diagram">
+          <div class="model-architecture-canvas system-architecture" role="img" aria-label="GAGeo token interaction diagram" hidden>
             <svg class="system-architecture-lines" viewBox="0 0 1200 560" aria-hidden="true">
               <path class="system-line system-line-main system-line-data" d="M276 170 H336"></path>
               <path class="system-line system-line-main system-line-inference" d="M864 170 H924"></path>
@@ -556,7 +571,7 @@
           <img src="static/images/data-pipeline.png" alt="CMA-Loc dataset construction pipeline" class="paper-figure-image">
           <figcaption>CMA-Loc constructs ground-satellite and drone-satellite instance pairs with multi-modal prompts and pose supervision.</figcaption>
         </figure>
-        <div class="interactive-data-panel">
+        <div class="interactive-data-panel" hidden>
           <div class="interactive-panel-copy">
             <span class="eyebrow-label">Dataset coverage</span>
             <h3>3D view-distribution sketch</h3>
@@ -570,11 +585,11 @@
 
         <div class="data-pie-panel" data-data-pie-panel>
           <div class="interactive-panel-copy">
-            <span class="eyebrow-label">Dataset mix</span>
-            <h3>CMA-Loc composition chart</h3>
-            <p>Hover over each slice to inspect the relative scale of ground-satellite pairs, drone-satellite pairs, and the triplet evaluation subset.</p>
+            <span class="eyebrow-label">City distribution</span>
+            <h3>CMA-Loc pairs by city</h3>
+            <p>Hover over each slice to inspect the pair counts reported in the supplementary city statistics table.</p>
           </div>
-          <div class="data-pie-plot" data-data-pie aria-label="Interactive dataset composition pie chart"></div>
+          <div class="data-pie-plot" data-data-pie aria-label="Interactive CMA-Loc city distribution pie chart"></div>
         </div>
       </div>
     </section>
@@ -592,25 +607,10 @@
           <aside class="paragraph-reference-note" data-reference-note="ref-main" aria-label="Reference for this paragraph"></aside>
         </div>
 
-        <div class="metrics-dashboard" data-metrics-dashboard>
-          <div class="metrics-header">
-            <div>
-              <span class="eyebrow-label">Benchmarks</span>
-              <h3>Interactive metric comparison</h3>
-            </div>
-            <div class="metric-tabs" role="tablist" aria-label="Metric datasets">
-              <button class="metric-tab is-active" type="button" data-metric-tab="detection">Detection</button>
-              <button class="metric-tab" type="button" data-metric-tab="segmentation">Segmentation</button>
-              <button class="metric-tab" type="button" data-metric-tab="zeroshot">Zero-shot</button>
-            </div>
-          </div>
-          <div class="metric-chart" data-metric-chart aria-label="Metric bar chart"></div>
-        </div>
-
         <div class="vertical-results-panel" data-vertical-results>
           <div class="vertical-results-header">
             <div>
-              <span class="eyebrow-label">Ablation view</span>
+              <span class="eyebrow-label">CMA-Loc benchmarks</span>
               <h3>Vertical task comparison</h3>
             </div>
           </div>
@@ -636,7 +636,7 @@
           <div class="demo-gallery-copy">
             <span class="eyebrow-label">Qualitative gallery</span>
             <h3>Cross-view localization examples</h3>
-            <p>Use the controls to switch between qualitative results, segmentation comparisons, camera pose visualization, and ablations.</p>
+            <p>Use the controls to switch between qualitative localization, segmentation comparison, and camera pose visualization.</p>
           </div>
           <div class="demo-gallery-stage">
             <button class="demo-gallery-arrow demo-gallery-prev" type="button" aria-label="Previous demo" data-demo-prev>
@@ -667,13 +667,6 @@
                     <strong>Camera pose visualization</strong>
                   </div>
                 </article>
-                <article class="demo-card" data-demo-card>
-                  <img src="static/images/ablation.png" alt="GAGeo ablation results">
-                  <div class="demo-card-caption">
-                    <span>Ablation</span>
-                    <strong>Token and backbone studies</strong>
-                  </div>
-                </article>
               </div>
             </div>
             <button class="demo-gallery-arrow demo-gallery-next" type="button" aria-label="Next demo" data-demo-next>
@@ -692,49 +685,68 @@
             <p>Hover to scan rows and columns; click a row to pin it while comparing methods across settings.</p>
           </div>
           <div class="tables-wrap">
-            <div class="table-card">
+            <div class="table-card table-card-wide">
               <div class="table-scroll">
-                <table class="results-table results-table-compact">
+                <table class="results-table results-table-wide">
                   <thead>
                     <tr>
-                      <th colspan="5" class="table-title">Detection mAcc (%)</th>
+                      <th colspan="7" class="table-title">CVOGL-Seg Detection</th>
                     </tr>
                     <tr class="header-rule">
                       <th>Method</th>
-                      <th>D->S Seen</th>
-                      <th>D->S Unseen</th>
-                      <th>G->S Seen</th>
-                      <th>G->S Unseen</th>
+                      <th>D->S mAcc</th>
+                      <th>D->S Acc@75</th>
+                      <th>D->S Acc@50</th>
+                      <th>G->S mAcc</th>
+                      <th>G->S Acc@75</th>
+                      <th>G->S Acc@50</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
+                      <td>Sample4Geo</td>
+                      <td>0.70</td>
+                      <td>0.21</td>
+                      <td>2.88</td>
+                      <td>0.42</td>
+                      <td>0.10</td>
+                      <td>1.75</td>
+                    </tr>
+                    <tr>
+                      <td>DetGeo</td>
+                      <td>12.09</td>
+                      <td>11.41</td>
+                      <td>21.79</td>
+                      <td>6.15</td>
+                      <td>5.76</td>
+                      <td>10.89</td>
+                    </tr>
+                    <tr>
+                      <td>OCGNet</td>
+                      <td>12.75</td>
+                      <td>12.13</td>
+                      <td>23.84</td>
+                      <td>8.77</td>
+                      <td>8.74</td>
+                      <td>16.14</td>
+                    </tr>
+                    <tr>
                       <td>TROGeo</td>
-                      <td>46.86</td>
-                      <td>50.30</td>
-                      <td>51.58</td>
-                      <td>32.66</td>
-                    </tr>
-                    <tr>
-                      <td>GAGeo Point</td>
-                      <td>68.48</td>
-                      <td>71.74</td>
-                      <td>71.50</td>
-                      <td>65.30</td>
-                    </tr>
-                    <tr>
-                      <td>GAGeo Bbox</td>
-                      <td>74.47</td>
-                      <td>77.03</td>
-                      <td>71.50</td>
-                      <td>66.70</td>
+                      <td>7.10</td>
+                      <td>2.77</td>
+                      <td>21.89</td>
+                      <td>3.51</td>
+                      <td>1.54</td>
+                      <td>9.76</td>
                     </tr>
                     <tr class="strong-row bottom-rule">
-                      <td>GAGeo Mask</td>
-                      <td>76.00</td>
-                      <td>79.16</td>
-                      <td>71.41</td>
-                      <td>67.04</td>
+                      <td>GAGeo</td>
+                      <td>29.43</td>
+                      <td>30.55</td>
+                      <td>50.27</td>
+                      <td>19.37</td>
+                      <td>19.28</td>
+                      <td>35.21</td>
                     </tr>
                   </tbody>
                 </table>
@@ -746,55 +758,85 @@
                 <table class="results-table results-table-wide">
                   <thead>
                     <tr>
-                      <th colspan="7" class="table-title">Segmentation and Zero-shot Summary</th>
+                      <th colspan="9" class="table-title">CVOGL-Seg Segmentation</th>
                     </tr>
                     <tr class="header-rule">
                       <th>Method</th>
-                      <th>D->S Unseen mIoU</th>
-                      <th>G->S Unseen mIoU</th>
-                      <th>Zero-shot D->S mAcc</th>
-                      <th>Zero-shot G->S mAcc</th>
-                      <th>G->D mAcc</th>
-                      <th>G->D mIoU</th>
+                      <th>D->S mIoU</th>
+                      <th>D->S mDice</th>
+                      <th>D->S AAE</th>
+                      <th>D->S ME</th>
+                      <th>G->S mIoU</th>
+                      <th>G->S mDice</th>
+                      <th>G->S AAE</th>
+                      <th>G->S ME</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td>TROGeo + SPS</td>
-                      <td>75.70</td>
-                      <td>40.71</td>
-                      <td>7.10</td>
-                      <td>3.51</td>
-                      <td>20.92</td>
-                      <td>35.81</td>
+                      <td>Sample4Geo + SPS</td>
+                      <td>8.73</td>
+                      <td>11.90</td>
+                      <td>3554.1</td>
+                      <td>112.40</td>
+                      <td>5.10</td>
+                      <td>7.14</td>
+                      <td>3585.1</td>
+                      <td>133.47</td>
                     </tr>
                     <tr>
-                      <td>GAGeo w/o CL</td>
-                      <td>&mdash;</td>
-                      <td>&mdash;</td>
-                      <td>&mdash;</td>
-                      <td>&mdash;</td>
-                      <td>38.38</td>
-                      <td>57.00</td>
+                      <td>DetGeo + SPS</td>
+                      <td>19.14</td>
+                      <td>21.71</td>
+                      <td>5377.1</td>
+                      <td>172.24</td>
+                      <td>10.12</td>
+                      <td>11.43</td>
+                      <td>4809.6</td>
+                      <td>208.39</td>
+                    </tr>
+                    <tr>
+                      <td>OCGNet + SPS</td>
+                      <td>20.94</td>
+                      <td>23.71</td>
+                      <td>6893.0</td>
+                      <td>159.25</td>
+                      <td>14.09</td>
+                      <td>15.76</td>
+                      <td>7073.2</td>
+                      <td>180.67</td>
+                    </tr>
+                    <tr>
+                      <td>TROGeo + SPS</td>
+                      <td>24.30</td>
+                      <td>28.66</td>
+                      <td>8823.8</td>
+                      <td>137.85</td>
+                      <td>10.53</td>
+                      <td>12.25</td>
+                      <td>8175.8</td>
+                      <td>193.37</td>
                     </tr>
                     <tr class="strong-row bottom-rule">
-                      <td>GAGeo Mask / Point</td>
-                      <td>85.11</td>
-                      <td>74.07</td>
-                      <td>29.43</td>
-                      <td>19.37</td>
-                      <td>43.86</td>
-                      <td>57.88</td>
+                      <td>GAGeo</td>
+                      <td>46.79</td>
+                      <td>53.38</td>
+                      <td>2191.3</td>
+                      <td>102.38</td>
+                      <td>33.02</td>
+                      <td>38.36</td>
+                      <td>3027.6</td>
+                      <td>113.47</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </div>
           </div>
-          <p class="table-caption">Compact web summary of the paper's detection, segmentation, and zero-shot comparisons.</p>
+          <p class="table-caption">Zero-shot detection and segmentation performance on the CVOGL-Seg test set.</p>
           <div class="table-footnotes">
-            <span>Higher mAcc and mIoU are better.</span>
-            <span>Zero-shot D->S and G->S values are from CVOGL-Seg transfer evaluation.</span>
+            <span>Higher mAcc, Acc@K, mIoU, and mDice are better.</span>
+            <span>Lower AAE and ME are better.</span>
           </div>
         </div>
 

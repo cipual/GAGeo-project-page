@@ -72,6 +72,10 @@ html {
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -1025,7 +1029,8 @@ body.hero-collapsed .collapsed-title-bar {
 }
 
 .paper-figure-card {
-  margin: 2rem 0 0;
+  width: min(100%, 880px);
+  margin: 2rem auto 0;
   border: 1px solid var(--panel-border);
   border-radius: 8px;
   background: var(--panel-bg);
@@ -2862,7 +2867,7 @@ body.hero-collapsed .collapsed-title-bar {
 
 .tables-wrap {
   display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.35fr);
+  grid-template-columns: 1fr;
   align-items: stretch;
   gap: 1rem;
   width: 100%;

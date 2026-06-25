@@ -32,10 +32,26 @@ const requiredHtml = [
   "static/images/method-pipeline.png",
   "static/images/data-pipeline.png",
   "static/images/results.png",
-  "static/images/ablation.png",
-  "data-metric-tab=\"detection\"",
-  "data-metric-tab=\"segmentation\"",
-  "data-metric-tab=\"zeroshot\"",
+  "static/images/seg-vis.png",
+  "static/images/camera-vis.png",
+  "<section class=\"media-band\" hidden>",
+  "<div class=\"method-diagram-scroll\" data-method-diagram hidden>",
+  "<div class=\"model-architecture-canvas system-architecture\" role=\"img\" aria-label=\"GAGeo token interaction diagram\" hidden>",
+  "<div class=\"interactive-data-panel\" hidden>",
+  "Berlin",
+  "Chicago",
+  "London",
+  "Los Angeles",
+  "Moscow",
+  "New York",
+  "Paris",
+  "Tokyo",
+  "cmaloc-detection-mask",
+  "cmaloc-segmentation-mask",
+  "cmaloc-zero-shot",
+  "CVOGL-Seg Detection",
+  "CVOGL-Seg Segmentation",
+  "OCGNet",
   "@inproceedings{wang2026beyond2dmatching"
 ];
 
@@ -45,6 +61,14 @@ const requiredJs = [
   "Triplet evaluation",
   "OOD benchmarks"
 ];
+
+const paperFigureCardCss = css.match(/\.paper-figure-card\s*\{[^}]+\}/)?.[0] || "";
+const requiredPaperFigureCardCss = [
+  "width: min(100%, 880px);",
+  "margin: 2rem auto 0;"
+];
+const hiddenCss = css.match(/\[hidden\]\s*\{[^}]+\}/)?.[0] || "";
+const tablesWrapCss = css.match(/\.tables-wrap\s*\{[^}]+\}/)?.[0] || "";
 
 const requiredAssets = [
   "static/images/paper-teaser.png",
@@ -70,6 +94,13 @@ const bannedPageText = [
   "placeholder"
 ];
 
+const bannedHtmlText = [
+  "metrics-dashboard",
+  "Token and backbone studies",
+  "Point-Prompt Ablation",
+  "Ablation view"
+];
+
 const failures = [];
 
 for (const text of requiredHtml) {
@@ -84,6 +115,20 @@ for (const text of requiredJs) {
   }
 }
 
+for (const text of requiredPaperFigureCardCss) {
+  if (!paperFigureCardCss.includes(text)) {
+    failures.push(`.paper-figure-card is missing required layout rule: ${text}`);
+  }
+}
+
+if (!hiddenCss.includes("display: none !important;")) {
+  failures.push("[hidden] is missing display: none !important;");
+}
+
+if (!tablesWrapCss.includes("grid-template-columns: 1fr;")) {
+  failures.push(".tables-wrap is missing single-column readable table layout.");
+}
+
 for (const asset of requiredAssets) {
   if (!exists(asset)) {
     failures.push(`Missing generated asset: ${asset}`);
@@ -93,6 +138,12 @@ for (const asset of requiredAssets) {
 for (const text of bannedPageText) {
   if (allPageText.includes(text)) {
     failures.push(`Found old placeholder text: ${text}`);
+  }
+}
+
+for (const text of bannedHtmlText) {
+  if (html.includes(text)) {
+    failures.push(`Found removed HTML text: ${text}`);
   }
 }
 
