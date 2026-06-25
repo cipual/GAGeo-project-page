@@ -1289,7 +1289,7 @@ function setupEnhancedTables() {
     });
 
     const headerCells = Array.from(table.querySelectorAll("thead tr:last-child th"));
-    headerCells.forEach((_, columnIndex) => {
+    headerCells.forEach((header, columnIndex) => {
       if (columnIndex === 0) {
         return;
       }
@@ -1299,7 +1299,10 @@ function setupEnhancedTables() {
       if (columnCells.length === 0) {
         return;
       }
-      const bestValue = Math.max(...columnCells.map((cell) => Number.parseFloat(cell.dataset.value)));
+      const metricLabel = header.textContent.trim();
+      const lowerIsBetter = /\b(?:AAE|ME)\b/.test(metricLabel);
+      const values = columnCells.map((cell) => Number.parseFloat(cell.dataset.value));
+      const bestValue = lowerIsBetter ? Math.min(...values) : Math.max(...values);
       columnCells.forEach((cell) => {
         if (Number.parseFloat(cell.dataset.value) === bestValue) {
           cell.classList.add("is-best");
@@ -1379,7 +1382,6 @@ function setupReferenceSidebar(references) {
         <div>
           <a class="reference-title" href="${escapeHtml(ref.url || "#")}" target="_blank" rel="noopener">${escapeHtml(ref.title || "Untitled reference")}</a>
           <p>${escapeHtml(ref.authors || "")}${ref.venue ? `. ${escapeHtml(ref.venue)}` : ""}${ref.year ? `, ${escapeHtml(ref.year)}` : ""}</p>
-          ${compact ? "" : `<a class="reference-url" href="${escapeHtml(ref.url || "#")}" target="_blank" rel="noopener">${escapeHtml(ref.url || "")}</a>`}
         </div>
       </article>
     `;

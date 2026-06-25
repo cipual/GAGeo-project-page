@@ -283,10 +283,10 @@ a:hover {
 
 .publication-title {
   margin: 0;
-  font-size: min(max(48px, 5vw), 94px);
+  font-size: min(max(40px, 4vw), 76px);
   line-height: 1.05;
   font-weight: 300;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.035em;
   text-align: center;
   overflow-wrap: anywhere;
   transition: transform 0.65s ease, opacity 0.5s ease, filter 0.5s ease;
@@ -606,7 +606,7 @@ body.hero-collapsed .collapsed-title-bar {
 
 .collapsed-title {
   margin: 0;
-  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
   line-height: 1.14;
   font-weight: 300;
   letter-spacing: -0.04em;
@@ -1063,6 +1063,14 @@ body.hero-collapsed .collapsed-title-bar {
 
 .demo-card img {
   padding: 1rem;
+}
+
+.demo-card-lifted img {
+  transform: translateY(-2rem);
+}
+
+.demo-card-centered img {
+  transform: translateY(1.6rem);
 }
 
 .section-figure-narrow {
@@ -3370,7 +3378,7 @@ code {
   }
 
   .publication-title {
-    font-size: min(max(42px, 8vw), 80px);
+    font-size: min(max(34px, 6.4vw), 58px);
   }
 
   .hero-title-in-cola {
@@ -3379,11 +3387,11 @@ code {
   }
 
   .publication-title-cola {
-    font-size: min(max(34px, 7vw), 64px);
+    font-size: min(max(30px, 5.8vw), 52px);
   }
 
   .collapsed-title {
-    font-size: clamp(1.7rem, 7vw, 2.3rem);
+    font-size: clamp(1.35rem, 5.4vw, 1.9rem);
   }
 
   .collapsed-title-bar {
@@ -3694,6 +3702,14 @@ code {
     bottom: 0.65rem;
     padding: 0.65rem 0.75rem;
     border-radius: 14px;
+  }
+
+  .demo-card-lifted img {
+    transform: translateY(-1.3rem);
+  }
+
+  .demo-card-centered img {
+    transform: translateY(1rem);
   }
 
   .demo-gallery-arrow {

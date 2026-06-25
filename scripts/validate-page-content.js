@@ -52,6 +52,11 @@ const requiredHtml = [
   "CVOGL-Seg Detection",
   "CVOGL-Seg Segmentation",
   "OCGNet",
+  "pi^3: Permutation-Equivariant Visual Geometry Learning",
+  "https://arxiv.org/abs/2507.13347",
+  "<a class=\"inline-ref\" href=\"#ref-model\" data-ref=\"ref-model\">[1]</a>",
+  "demo-card demo-card-centered",
+  "demo-card demo-card-lifted",
   "@inproceedings{wang2026beyond2dmatching"
 ];
 
@@ -59,10 +64,15 @@ const requiredJs = [
   "Ground-satellite pairs",
   "Drone-satellite pairs",
   "Triplet evaluation",
-  "OOD benchmarks"
+  "OOD benchmarks",
+  "lowerIsBetter",
+  "Math.min(...values)"
 ];
 
 const paperFigureCardCss = css.match(/\.paper-figure-card\s*\{[^}]+\}/)?.[0] || "";
+const publicationTitleCss = css.match(/\.publication-title\s*\{[^}]+\}/)?.[0] || "";
+const demoCardCenteredCss = css.match(/\.demo-card-centered img\s*\{[^}]+\}/)?.[0] || "";
+const demoCardLiftedCss = css.match(/\.demo-card-lifted img\s*\{[^}]+\}/)?.[0] || "";
 const requiredPaperFigureCardCss = [
   "width: min(100%, var(--content-measure));",
   "margin: 2rem auto 0;"
@@ -98,7 +108,12 @@ const bannedHtmlText = [
   "metrics-dashboard",
   "Token and backbone studies",
   "Point-Prompt Ablation",
-  "Ablation view"
+  "Ablation view",
+  "data-ref=\"ref-main\"",
+  "data-ref=\"ref-data\"",
+  "[2]</a>",
+  "[3]</a>",
+  "model-architecture-legend"
 ];
 
 const failures = [];
@@ -115,6 +130,10 @@ for (const text of requiredJs) {
   }
 }
 
+if (js.includes("reference-url")) {
+  failures.push("static/js/index.js should not render a visible reference URL.");
+}
+
 for (const text of requiredPaperFigureCardCss) {
   if (!paperFigureCardCss.includes(text)) {
     failures.push(`.paper-figure-card is missing required layout rule: ${text}`);
@@ -127,6 +146,18 @@ if (!hiddenCss.includes("display: none !important;")) {
 
 if (!tablesWrapCss.includes("grid-template-columns: 1fr;")) {
   failures.push(".tables-wrap is missing single-column readable table layout.");
+}
+
+if (!publicationTitleCss.includes("font-size: min(max(40px, 4vw), 76px);")) {
+  failures.push(".publication-title is missing the reduced responsive font size.");
+}
+
+if (!demoCardCenteredCss.includes("transform: translateY(1.6rem);")) {
+  failures.push(".demo-card-centered img is missing the downward image offset.");
+}
+
+if (!demoCardLiftedCss.includes("transform: translateY(-2rem);")) {
+  failures.push(".demo-card-lifted img is missing the upward image offset.");
 }
 
 for (const asset of requiredAssets) {

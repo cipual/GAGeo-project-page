@@ -117,31 +117,13 @@
       },
       references: [
         {
-          id: "ref-main",
-          label: "[1]",
-          title: "Beyond 2D Matching: A Unified Single-Stage Framework for Geometry-Aware Cross-View Object Geo-Localization",
-          authors: "Wang et al.",
-          venue: "ECCV",
-          year: "2026",
-          url: "#"
-        },
-        {
-          id: "ref-data",
-          label: "[2]",
-          title: "CMA-Loc: Cross-view Multi-prompt Annotated Localization Dataset",
-          authors: "Wang et al.",
-          venue: "ECCV",
-          year: "2026",
-          url: "#"
-        },
-        {
           id: "ref-model",
-          label: "[3]",
-          title: "GAGeo: Geometry-Aware Cross-View Geo-Localization",
-          authors: "Wang et al.",
-          venue: "ECCV",
-          year: "2026",
-          url: "#"
+          label: "[1]",
+          title: "pi^3: Permutation-Equivariant Visual Geometry Learning",
+          authors: "Yifan Wang et al.",
+          venue: "arXiv",
+          year: "2025",
+          url: "https://arxiv.org/abs/2507.13347"
         }
       ],
       footer: {
@@ -357,12 +339,11 @@
         <div class="paragraph-with-reference paragraph-with-reference-lead">
           <p class="lead-paragraph">
             We introduce <strong>CMA-Loc</strong> and <strong>GAGeo</strong> for cross-view object geo-localization:
-            locating a prompted target object from a ground or drone query view inside geo-tagged reference imagery
-            <a class="inline-ref" href="#ref-main" data-ref="ref-main">[1]</a>. CMA-Loc supplies large-scale
+            locating a prompted target object from a ground or drone query view inside geo-tagged reference imagery.
+            CMA-Loc supplies large-scale
             multi-prompt supervision with camera poses, while GAGeo adapts a 3D foundation model into a unified
             single-stage framework for bounding box, segmentation mask, and camera pose prediction.
           </p>
-          <aside class="paragraph-reference-note" data-reference-note="ref-main" aria-label="Reference for this paragraph"></aside>
         </div>
 
         <div class="method-diagram-scroll" data-method-diagram hidden>
@@ -442,7 +423,7 @@
           <p class="body-paragraph">
             <strong>GAGeo</strong> shifts CVOGL beyond 2D appearance matching by adapting the geometric prior of
             \(\pi^3\), a permutation-equivariant 3D foundation model, to cross-view object localization
-            <a class="inline-ref" href="#ref-model" data-ref="ref-model">[3]</a>. The framework fuses DINOv2 visual
+            <a class="inline-ref" href="#ref-model" data-ref="ref-model">[1]</a>. The framework fuses DINOv2 visual
             tokens, SAM2-style prompt tokens, and task-specific object and position tokens, then decodes boxes,
             masks, camera position, and camera rotation in one forward pass.
           </p>
@@ -545,12 +526,6 @@
             </div>
           </div>
 
-          <div class="model-architecture-legend">
-            <span><i class="legend-dot legend-dot-data"></i>Cross-view inputs</span>
-            <span><i class="legend-dot legend-dot-model"></i>Prompt and task tokens</span>
-            <span><i class="legend-dot legend-dot-deploy"></i>Reference predictions</span>
-            <span><i class="legend-dot legend-dot-feedback"></i>Contrastive anchor</span>
-          </div>
         </div>
       </div>
     </section>
@@ -561,11 +536,9 @@
         <div class="paragraph-with-reference">
           <p class="body-paragraph">
             <strong>CMA-Loc</strong> is a large-scale Cross-view Multi-prompt Annotated Localization dataset for
-            building-focused geo-localization <a class="inline-ref" href="#ref-data" data-ref="ref-data">[2]</a>.
-            It contains 112,063 ground-satellite and 111,704 drone-satellite instance pairs across 77,200 locations
+            building-focused geo-localization. It contains 112,063 ground-satellite and 111,704 drone-satellite instance pairs across 77,200 locations
             in 8 global cities, with point, bounding box, and mask prompts plus camera pose metadata.
           </p>
-          <aside class="paragraph-reference-note" data-reference-note="ref-data" aria-label="Reference for this paragraph"></aside>
         </div>
         <figure class="paper-figure-card">
           <img src="static/images/data-pipeline.png" alt="CMA-Loc dataset construction pipeline" class="paper-figure-image">
@@ -599,12 +572,11 @@
         <h2 class="section-title">The Results</h2>
         <div class="paragraph-with-reference">
           <p class="body-paragraph">
-            GAGeo sets a new state of the art across detection, segmentation, and zero-shot transfer settings
-            <a class="inline-ref" href="#ref-main" data-ref="ref-main">[1]</a>. It improves both drone-to-satellite
+            GAGeo sets a new state of the art across detection, segmentation, and zero-shot transfer settings.
+            It improves both drone-to-satellite
             and ground-to-satellite localization on CMA-Loc, transfers to CVOGL-Seg without task-specific fine-tuning,
             and reaches strong zero-shot ground-to-drone performance through satellite-anchored contrastive learning.
           </p>
-          <aside class="paragraph-reference-note" data-reference-note="ref-main" aria-label="Reference for this paragraph"></aside>
         </div>
 
         <div class="vertical-results-panel" data-vertical-results>
@@ -646,21 +618,21 @@
             </button>
             <div class="demo-gallery-viewport">
               <div class="demo-gallery-track" data-demo-track>
-                <article class="demo-card is-active" data-demo-card>
+                <article class="demo-card demo-card-centered is-active" data-demo-card>
                   <img src="static/images/results.png" alt="Qualitative results across cross-view settings">
                   <div class="demo-card-caption">
                     <span>Qualitative</span>
                     <strong>Cross-view localization results</strong>
                   </div>
                 </article>
-                <article class="demo-card" data-demo-card>
+                <article class="demo-card demo-card-lifted" data-demo-card>
                   <img src="static/images/seg-vis.png" alt="Segmentation comparison results">
                   <div class="demo-card-caption">
                     <span>Segmentation</span>
                     <strong>Mask quality comparison</strong>
                   </div>
                 </article>
-                <article class="demo-card" data-demo-card>
+                <article class="demo-card demo-card-lifted" data-demo-card>
                   <img src="static/images/camera-vis.png" alt="Camera pose visualization">
                   <div class="demo-card-caption">
                     <span>Geometry</span>
