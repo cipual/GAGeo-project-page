@@ -34,6 +34,10 @@ const requiredHtml = [
   "static/images/results.png",
   "static/images/seg-vis.png",
   "static/images/camera-vis.png",
+  "https://arxiv.org/abs/2606.30576",
+  "https://github.com/buaa-colalab/GAGeo",
+  "https://huggingface.co/cipual/GAGeo",
+  "https://huggingface.co/datasets/cipual/CMA-Loc",
   "<section class=\"media-band\" hidden>",
   "<div class=\"method-diagram-scroll\" data-method-diagram hidden>",
   "<div class=\"model-architecture-canvas system-architecture\" role=\"img\" aria-label=\"GAGeo token interaction diagram\" hidden>",
@@ -180,8 +184,8 @@ for (const text of bannedHtmlText) {
 
 const resourceCardCount = (html.match(/class="resource-card"/g) || []).length;
 const emptyResourceCount = (html.match(/<a href="#" target="_blank" class="resource-card">/g) || []).length;
-if (resourceCardCount !== 5 || emptyResourceCount !== 5) {
-  failures.push(`Expected 5 clickable empty resource cards, found ${emptyResourceCount}/${resourceCardCount}.`);
+if (resourceCardCount !== 5 || emptyResourceCount !== 1) {
+  failures.push(`Expected 4 filled resource cards and 1 empty supplementary card, found ${resourceCardCount - emptyResourceCount}/${resourceCardCount}.`);
 }
 
 if (failures.length > 0) {
